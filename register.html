@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="box">
+    <h2>Create Account</h2>
+    <input id="reguser" placeholder="Username">
+    <input id="regpass" type="password" placeholder="Password">
+    <input id="regconf" type="password" placeholder="Confirm Password">
+    <button onclick="register()">Register</button>
+    <a href="index.html">Already have account?</a>
+    <div id="message"></div>
+</div>
+
+<script>
+function register(){
+    let u = document.getElementById("reguser").value;
+    let p = document.getElementById("regpass").value;
+    let c = document.getElementById("regconf").value;
+    let msg = document.getElementById("message");
+
+    if(!u || !p || !c){
+        msg.style.color = "red";
+        msg.innerText = "All fields are required ❌";
+        return;
+    }
+
+    if(p.length < 6){
+        msg.style.color = "red";
+        msg.innerText = "Password must be at least 6 characters ❌";
+        return;
+    }
+
+    if(p !== c){
+        msg.style.color = "red";
+        msg.innerText = "Passwords do not match ❌";
+        return;
+    }
+
+    localStorage.setItem("username", u);
+    localStorage.setItem("password", p);
+
+    msg.style.color = "green";
+    msg.innerText = "Account created ✅";
+    setTimeout(()=>{ location.href="index.html"; }, 1000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="box">
+    <h2>Login</h2>
+    <input id="loginuser" placeholder="Username">
+    <input id="loginpass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <a href="register.html">Create Account</a>
+    <div id="message"></div>
+</div>
+
+<script>
+function login(){
+    let u = document.getElementById("loginuser").value;
+    let p = document.getElementById("loginpass").value;
+    let savedU = localStorage.getItem("username");
+    let savedP = localStorage.getItem("password");
+    let msg = document.getElementById("message");
+
+    if(u === savedU && p === savedP){
+        msg.style.color = "green";
+        msg.innerText = "Login successful ✅";
+        setTimeout(()=>{ location.href="store.html"; }, 1000);
+    } else {
+        msg.style.color = "red";
+        msg.innerText = "Wrong credentials ❌";
+    }
+}
+</script>
+</body>
+</html>
